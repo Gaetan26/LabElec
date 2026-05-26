@@ -1,0 +1,242 @@
+/* Titres et séparateurs */
+.reg-title {
+    color: #1e293b;
+}
+
+.reg-divider {
+    border: 0; 
+    border-top: 1px solid #cbd5e1; 
+    margin-bottom: 25px;
+}
+
+/* Carte supérieure (Formulaire d'enregistrement) */
+.reg-card {
+    background-color: white; 
+    padding: 25px; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
+    margin-bottom: 35px;
+}
+
+.reg-card h2 {
+    margin-top: 0; 
+    color: #1e293b; 
+    font-size: 1.3rem;
+}
+
+.reg-form {
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 20px;
+}
+
+.reg-form label {
+    display: block; 
+    margin-bottom: 5px; 
+    font-weight: 600; 
+    color: #475569;
+}
+
+.reg-form input[type="text"],
+.reg-form select {
+    width: 100%; 
+    padding: 8px; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 4px; 
+    box-sizing: border-box;
+}
+
+.reg-form select {
+    background: white;
+}
+
+.reg-form input[type="file"] {
+    padding: 5px 0;
+}
+
+.reg-form small {
+    display: block; 
+    color: #64748b; 
+    margin-top: 2px;
+}
+
+.form-full-width {
+    grid-column: span 2;
+}
+
+.form-actions {
+    grid-column: span 2; 
+    text-align: right;
+}
+
+/* Boutons principaux */
+.btn-submit-device {
+    background-color: #38bdf8; 
+    color: #0f172a; 
+    border: none; 
+    padding: 10px 20px; 
+    font-weight: bold; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    transition: background-color 0.2s;
+}
+
+.btn-submit-device:hover {
+    background-color: #0ea5e9;
+}
+
+/* Zone de filtrage par boutons capsules */
+.filter-title {
+    color: #1e293b; 
+    font-size: 1.3rem; 
+    margin-bottom: 12px;
+}
+
+.filter-container {
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 10px; 
+    margin-bottom: 20px; 
+    align-items: center;
+}
+
+.filter-label {
+    font-weight: 600; 
+    color: #475569; 
+    margin-right: 5px;
+}
+
+.btn-filter {
+    padding: 6px 14px; 
+    border-radius: 20px; 
+    border: 1px solid #cbd5e1; 
+    cursor: pointer; 
+    font-weight: 500; 
+    font-size: 0.9rem; 
+    transition: all 0.2s;
+    background-color: white; 
+    color: #334155;
+}
+
+/* États actifs des filtres */
+.btn-filter.filter-all-active {
+    background-color: #1e293b; 
+    color: white; 
+    border-color: #1e293b;
+}
+
+.btn-filter.filter-cat-active {
+    background-color: #38bdf8; 
+    color: #0f172a; 
+    border-color: #38bdf8; 
+    font-weight: bold;
+}
+
+/* Tableau principal de l'inventaire */
+.device-table {
+    width: 100%; 
+    border-collapse: collapse; 
+    background: white; 
+    border-radius: 8px; 
+    overflow: hidden; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.device-table thead tr {
+    background-color: #f1f5f9; 
+    border-bottom: 2px solid #cbd5e1; 
+    text-align: left; 
+    color: #475569;
+}
+
+.device-table th, 
+.device-table td {
+    padding: 12px;
+}
+
+.device-table tbody tr {
+    border-bottom: 1px solid #e2e8f0; 
+    color: #334155;
+}
+
+/* Éléments internes au tableau */
+.device-img {
+    border-radius: 4px; 
+    object-fit: cover; 
+    border: 1px solid #e2e8f0;
+}
+
+.qr-code {
+    background: #f1f5f9; 
+    padding: 3px 6px; 
+    border-radius: 4px; 
+    font-weight: 600;
+}
+
+.text-level {
+    color: #64748b; 
+    font-size: 0.85em;
+}
+
+.text-undefined {
+    color: gray; 
+    font-style: italic;
+}
+
+/* États de disponibilité */
+.status-available {
+    color: #16a34a; 
+    font-weight: bold;
+}
+
+.status-maintenance {
+    color: #ca8a04; 
+    font-weight: bold;
+}
+
+.status-unavailable {
+    color: #dc2626; 
+    font-weight: bold;
+}
+
+/* Actions du tableau */
+.td-actions {
+    text-align: center;
+}
+
+.btn-qr {
+    background-color: #22c55e; 
+    color: white; 
+    border: none; 
+    padding: 6px 12px; 
+    border-radius: 4px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    font-size: 0.85rem;
+}
+
+.btn-edit {
+    background-color: #cbd5e1; 
+    color: #334155; 
+    border: none; 
+    padding: 6px 12px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-size: 0.85rem;
+}
+
+.btn-delete {
+    background-color: #fee2e2; 
+    color: #ef4444; 
+    border: 1px solid #fca5a5; 
+    padding: 5px 10px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-size: 0.85rem;
+}
+
+.table-empty {
+    text-align: center; 
+    padding: 20px; 
+    color: #64748b;
+}

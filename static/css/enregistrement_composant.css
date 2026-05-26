@@ -1,0 +1,205 @@
+/* Titres et Séparateurs */
+.comp-title {
+    color: #1e293b; 
+    font-size: 1.8rem; 
+    margin-bottom: 5px;
+}
+
+.comp-subtitle {
+    color: #64748b; 
+    margin-top: 0; 
+    margin-bottom: 25px;
+}
+
+.comp-divider {
+    border: 0; 
+    border-top: 1px solid #cbd5e1; 
+    margin-bottom: 30px;
+}
+
+/* Formulaire d'enregistrement (Carte supérieure) */
+.comp-card {
+    background-color: white; 
+    padding: 25px; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
+    margin-bottom: 35px; 
+    border-top: 4px solid #3b82f6;
+}
+
+.comp-card h2 {
+    margin-top: 0; 
+    color: #1e293b; 
+    font-size: 1.3rem; 
+    margin-bottom: 20px;
+}
+
+.comp-form {
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 20px; 
+    align-items: flex-end;
+}
+
+.form-group-name {
+    flex: 2; 
+    min-width: 250px;
+}
+
+.form-group-qty {
+    flex: 1; 
+    min-width: 150px;
+}
+
+.comp-form label {
+    display: block; 
+    margin-bottom: 6px; 
+    font-weight: 600; 
+    color: #475569; 
+    font-size: 0.95rem;
+}
+
+.comp-form input {
+    width: 100%; 
+    padding: 10px; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 4px; 
+    box-sizing: border-box; 
+    background-color: white; 
+    color: #334155; 
+    font-size: 0.95rem;
+}
+
+/* Boutons */
+.btn-save {
+    background-color: #3b82f6; 
+    color: white; 
+    border: none; 
+    padding: 11px 22px; 
+    font-weight: bold; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-size: 0.95rem; 
+    transition: background-color 0.2s;
+}
+
+.btn-save:hover {
+    background-color: #2563eb;
+}
+
+.btn-edit {
+    background-color: #f1f5f9; 
+    color: #334155; 
+    border: 1px solid #cbd5e1; 
+    padding: 6px 12px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-size: 0.85rem; 
+    font-weight: 500; 
+    transition: 0.2s;
+}
+
+.btn-delete {
+    background-color: #fee2e2; 
+    color: #ef4444; 
+    border: 1px solid #fca5a5; 
+    padding: 6px 12px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-size: 0.85rem; 
+    font-weight: 500; 
+    transition: 0.2s;
+}
+
+/* Badges de Statuts */
+.badge {
+    padding: 4px 10px; 
+    border-radius: 12px; 
+    font-size: 0.8rem; 
+    font-weight: bold; 
+    display: inline-block;
+}
+
+.badge-empty {
+    background-color: #fee2e2; 
+    color: #ef4444;
+}
+
+.badge-low {
+    background-color: #fef3c7; 
+    color: #d97706;
+}
+
+.badge-ok {
+    background-color: #dcfce7; 
+    color: #16a34a;
+}
+
+/* Section Tableau */
+.table-title {
+    color: #1e293b; 
+    font-size: 1.3rem; 
+    margin-bottom: 15px;
+}
+
+.comp-table {
+    width: 100%; 
+    border-collapse: collapse; 
+    background: white; 
+    border-radius: 8px; 
+    overflow: hidden; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
+    margin-bottom: 30px;
+}
+
+.comp-table thead tr {
+    background-color: #1e293b; 
+    color: white; 
+    text-align: left;
+}
+
+.comp-table th, .comp-table td {
+    padding: 12px 15px;
+}
+
+.comp-table th {
+    font-size: 0.9rem;
+}
+
+.comp-table tbody tr {
+    border-bottom: 1px solid #e2e8f0; 
+    color: #334155; 
+    transition: background-color 0.1s;
+}
+
+.td-id {
+    color: #94a3b8; 
+    font-weight: 500;
+    width: 60px;
+}
+
+.td-name {
+    color: #0f172a;
+}
+
+.td-qty {
+    font-weight: 600; 
+    color: #475569;
+    width: 160px;
+}
+
+.td-actions {
+    text-align: center; 
+    display: flex; 
+    justify-content: center; 
+    gap: 8px; 
+    align-items: center;
+}
+
+.table-empty {
+    text-align: center; 
+    padding: 30px; 
+    color: #64748b; 
+    font-style: italic; 
+    background-color: #f8fafc;
+}

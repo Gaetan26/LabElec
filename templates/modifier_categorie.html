@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier Catégorie</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modifier_categorie.css') }}">
+</head>
+<body>
+
+    <div class="card">
+        <h1>✏️ Modifier la catégorie</h1>
+        
+        <form action="/configuration/categorie/modifier/{{ categorie.id }}" method="POST">
+            
+            <div class="form-group">
+                <label for="nom">Nom de la catégorie :</label>
+                <input type="text" id="nom" name="nom" value="{{ categorie.nom }}" required>
+            </div>
+            
+            <div class="actions">
+                <a href="/configuration" class="btn-cancel">Annuler</a>
+                <button type="submit">💾 Sauvegarder</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

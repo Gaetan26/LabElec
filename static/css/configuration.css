@@ -1,0 +1,189 @@
+/* Entêtes de la page */
+.config-title {
+    color: #1e293b;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.config-subtitle {
+    color: #64748b;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.config-divider {
+    border: 0;
+    border-top: 1px solid #cbd5e1;
+    margin-bottom: 30px;
+}
+
+/* Grille Flexbox pour les deux colonnes */
+.config-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* Blocs de section (Cartes) */
+.config-card {
+    flex: 1;
+    min-width: 320px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.card-category {
+    border-top: 4px solid #0ea5e9;
+}
+
+.card-location {
+    border-top: 4px solid #10b981;
+}
+
+/* Titres internes */
+.config-card h2 {
+    margin-top: 0;
+    color: #1e293b;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.config-card h3 {
+    color: #475569;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 6px;
+}
+
+/* Formulaires et champs de saisie */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #475569;
+    font-size: 0.95rem;
+}
+
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background-color: white;
+    color: #334155;
+    font-size: 0.95rem;
+}
+
+/* Boutons de soumission */
+.btn-submit {
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+    width: 100%;
+}
+
+.btn-category {
+    background-color: #0ea5e9;
+}
+
+.btn-category:hover {
+    background-color: #0284c7;
+}
+
+.btn-location {
+    background-color: #10b981;
+}
+
+.btn-location:hover {
+    background-color: #059669;
+}
+
+/* Tableaux */
+.config-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 0.95rem;
+}
+
+.config-table thead tr {
+    background-color: #1e293b;
+    color: white;
+    text-align: left;
+}
+
+.config-table th, .config-table td {
+    padding: 10px;
+}
+
+.config-table tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.td-id {
+    color: #94a3b8;
+    width: 50px;
+}
+
+.td-strong {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.badge-position {
+    background-color: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #475569;
+}
+
+.table-empty {
+    text-align: center;
+    padding: 15px;
+    color: #64748b;
+    font-style: italic;
+}
+
+/* Boutons d'action de ligne (Modifier / Supprimer) */
+.actions-cell {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-action {
+    border: 1px solid #cbd5e1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.btn-edit {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+.btn-delete {
+    background-color: #fee2e2;
+    color: #ef4444;
+    border-color: #fca5a5;
+}

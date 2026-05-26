@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/prets.css') }}">
+
+<h1 class="prets-title">🔄 Centre des Emprunts & Retours</h1>
+<hr class="prets-hr">
+
+<div class="filter-box">
+    <span class="filter-label">🔍 Filtrer par rayon :</span>
+    <form action="/prets" method="GET" id="filterForm" class="filter-form">
+        <select name="categorie_id" id="categorie_id" onchange="document.getElementById('filterForm').submit();" class="filter-select">
+            <option value="">Tous les matériels (Tout afficher)</option>
+            {% for cat in categories %}
+                <option value="{{ cat.id }}" {{ 'selected' if cat.id == cat_filtre_id }}>{{ cat.nom }}</option>
+            {% endfor %}
+        </select>
+        {% if cat_filtre_id %}
+            <a href="/prets" class="filter-reset">❌ Réinitialiser</a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="emprunt-card">
+    <h2>📥 Enregistrer une nouvelle sortie (Emprunt)</h2>
+    
+    <form action="/prets/emprunter" method="POST" id="empruntForm">
+        
+        <div class="form-group">
+            <label for="utilisateur_id" class="form-label">1. Qui emprunte ? (Étudiant / Prof) :</label>
+            <select name="utilisateur_id" id="utilisateur_id" required class="form-select">
+                <option value="">-- Choisir l'emprunteur --</option>
+                {% for user in utilisateurs %}
+                    <option value="{{ user.id }}">{{ user.nom }} ({{ user.role }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group-small">
+            <label class="form-label">2. Comment sélectionner l'appareil ?</label>
+            <div class="mode-container">
+                <button type="button" id="btn-mode-liste" onclick="changerMode('liste')" class="btn-mode btn-mode-active">📋 Liste manuelle</button>
+                <button type="button" id="btn-mode-scan" onclick="changerMode('scan')" class="btn-mode btn-mode-inactive">📷 Scanner un QR Code</button>
+            </div>
+        </div>
+
+        <div id="zone-liste">
+            <label for="materiel_id" class="form-label">Sélectionnez l'appareil dans la liste :</label>
+            <select name="materiel_id" id="materiel_id" class="form-select">
+                <option value="">-- Choisir l'appareil --</option>
+                {% for mat in materiels %}
+                    <option value="{{ mat.id }}" data-qr="{{ mat.code_qr }}" {{ 'disabled' if mat.etat.value != 'disponible' }}>
+                        [{{ mat.code_qr }}] {{ mat.nom }} 
+                        {% if mat.etat.value != 'disponible' %}(⚠️ Déjà Emprunté / En maintenance){% endif %}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div id="zone-scan">
+            <div class="scan-box">
+                <p class="scan-text">Présentez le QR code imprimé devant la caméra du PC ou du téléphone.</p>
+                
+                <div id="reader"></div>
+                
+                <button type="button" id="btn-toggle-camera" onclick="demarrerScanner()" class="btn-camera">Démarrer la caméra</button>
+                <div id="scan-feedback"></div>
+            </div>
+        </div>
+        
+        <button type="submit" id="btn-submit-form" class="btn-submit">
+            ⚡ Confirmer la sortie
+        </button>
+    </form>
+</div>
+
+<h2 class="registre-title">📋 Registre des flux (Suivi en direct)</h2>
+<table class="table-pret">
+    <thead>
+        <tr>
+            <th>Date d'emprunt</th>
+            <th>Matériel</th>
+            <th>Emprunteur</th>
+            <th>Statut du Prêt</th>
+            <th>Date de retour</th>
+            <th class="action-cell">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for pret in prets %}
+        <tr>
+            <td>{{ pret.date_emprunt.strftime('%d/%m/%Y %H:%M') }}</td>
+            <td><strong>{{ pret.materiel.nom }}</strong> <code class="code-badge">{{ pret.materiel.code_qr }}</code></td>
+            <td>{{ pret.utilisateur.nom }} <span class="role-text">({{ pret.utilisateur.role }})</span></td>
+            <td>
+                {% if pret.statut.value == 'en_cours' %}
+                    <span class="badge-status badge-encours">🔄 En cours</span>
+                {% else %}
+                    <span class="badge-status badge-rendu">✅ Retourné</span>
+                {% endif %}
+            </td>
+            <td>
+                {{ pret.date_retour.strftime('%d/%m/%Y %H:%M') if pret.date_retour else '--' }}
+            </td>
+            <td class="action-cell">
+                {% if pret.statut.value == 'en_cours' %}
+                    <form action="/prets/rendre/{{ pret.id }}" method="POST" style="display: inline;">
+                        <button type="submit" class="btn-return">
+                            ↩️ Rendre le matériel
+                        </button>
+                    </form>
+                {% else %}
+                    <span class="status-finished">Terminé</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6" class="table-empty">Le registre des prêts est actuellement vierge.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+<script src="{{ url_for('static', filename='js/prets.js') }}" type="text/javascript"></script>
+{% endblock %}

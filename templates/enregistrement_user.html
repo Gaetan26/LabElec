@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/enregistrement_user.css') }}">
+
+<h1 class="user-title">👥 Gestion du Laboratoire - Utilisateurs</h1>
+<p class="user-subtitle">Ajoutez et gérez les comptes des étudiants et des professeurs autorisés à emprunter.</p>
+<hr class="user-divider">
+
+<div class="user-card">
+    <h2>➕ Enregistrer un nouvel emprunteur</h2>
+    
+    <form action="/enregistrement/utilisateur" method="POST">
+        <div class="form-row mb-20">
+            <div class="form-group-half">
+                <label for="nom">Nom complet :</label>
+                <input type="text" id="nom" name="nom" required placeholder="Ex: Jean Dupont">
+            </div>
+            
+            <div class="form-group-half">
+                <label for="email">Adresse Email :</label>
+                <input type="email" id="email" name="email" required placeholder="Ex: jean.dupont@univ.fr">
+            </div>
+        </div>
+
+        <div class="form-row mb-25">
+            <div class="form-group-role">
+                <label for="role">Rôle :</label>
+                <select id="role" name="role" required>
+                    <option value="etudiant">Étudiant</option>
+                    <option value="enseignant">Enseignant / Professeur</option>
+                </select>
+            </div>
+            
+            <div class="form-group-half">
+                <label for="num_carte">Numéro de carte RFID / Étudiant (Optionnel) :</label>
+                <input type="text" id="num_carte" name="num_carte" placeholder="Ex: CARD_889900">
+                <small>Nécessaire pour valider les futurs emprunts au labo.</small>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn-save-user">👤 Enregistrer l'utilisateur</button>
+    </form>
+</div>
+
+<h2 class="table-title">📋 Liste des Comptes Enregistrés (Étudiants / Enseignants)</h2>
+
+<table class="user-table">
+    <thead>
+        <tr>
+            <th style="width: 60px;">ID</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th style="width: 150px;">Rôle</th>
+            <th style="width: 160px;">N° Carte</th>
+            <th style="width: 220px; text-align: center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in utilisateurs %}
+        <tr>
+            <td class="td-id">#{{ user.id }}</td>
+            <td><strong class="td-name">{{ user.nom }}</strong></td>
+            <td class="td-email">{{ user.email }}</td>
+            <td>
+                {% if user.role == 'enseignant' %}
+                    <span class="badge badge-teacher">👨‍🏫 Enseignant</span>
+                {% else %}
+                    <span class="badge badge-student">🎓 Étudiant</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if user.num_carte %}
+                    <code class="rfid-code">{{ user.num_carte }}</code>
+                {% else %}
+                    <span class="rfid-empty">Non renseigné</span>
+                {% endif %}
+            </td>
+            <td class="td-actions">
+                <a href="/enregistrement/utilisateur/modifier/{{ user.id }}" style="text-decoration: none;">
+                    <button type="button" class="btn-edit">✏️ Modifier</button>
+                </a>
+                
+                <form action="/enregistrement/utilisateur/supprimer/{{ user.id }}" method="POST" style="display:inline; margin: 0;" onsubmit="return confirm('Supprimer cet utilisateur ?');">
+                    <button type="submit" class="btn-delete">🗑️ Supprimer</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6" class="table-empty">Aucun emprunteur en base pour le moment.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

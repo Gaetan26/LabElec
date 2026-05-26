@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Laboratoire PBL-MIA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2>🛠️ Labo Gestion</h2>
+        
+        <a href="/">🔄 Console des Prêts</a>
+        <a href="/enregistrement">📦 Enregistrer Matériel</a>
+        <a href="/enregistrement/composant">⚡ Stock Composants</a>
+        <a href="/enregistrement/utilisateur">👥 Emprunteurs</a>
+        <a href="/configuration">⚙️ Catégories & Lieux</a>
+
+        {% if session.get('is_admin') %}
+            <div class="sidebar-admin-info">
+                👤 Connecté : <strong>{{ session.get('admin_nom') }}</strong>
+            </div>
+            <a href="/logout" class="logout-link">➡️ Déconnexion</a>
+        {% endif %}
+
+        <div class="sidebar-footer">
+            PBL-MIA &copy; 2026
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

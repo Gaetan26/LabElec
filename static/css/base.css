@@ -1,0 +1,96 @@
+/* Configuration globale de la page */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    height: 100vh;
+    background-color: #f8f9fa;
+}
+
+.container { 
+    display: flex; 
+    gap: 40px; 
+}
+
+.section { 
+    flex: 1; 
+    border: 1px solid #ccc; 
+    padding: 20px; 
+    border-radius: 5px; 
+}
+
+/* Barre de navigation verticale à gauche */
+.sidebar {
+    width: 260px;
+    background-color: #1e293b; /* Bleu nuit pro */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar h2 {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #38bdf8; /* Accent bleu clair */
+    padding: 0 15px;
+}
+
+/* Liens / Onglets de la barre */
+.sidebar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 15px 25px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+/* Effet de survol sur les onglets */
+.sidebar a:hover {
+    background-color: #334155;
+    color: white;
+    border-left: 4px solid #38bdf8;
+}
+
+/* Bloc d'information de l'administrateur connecté */
+.sidebar-admin-info {
+    margin-top: auto; 
+    padding: 15px 25px; 
+    border-top: 1px solid #334155; 
+    font-size: 0.9rem; 
+    color: #38bdf8;
+}
+
+/* Lien spécifique pour la déconnexion */
+.sidebar a.logout-link {
+    color: #ef4444; 
+    font-weight: bold; 
+    padding-top: 5px;
+}
+
+.sidebar a.logout-link:hover {
+    border-left: 4px solid #ef4444;
+}
+
+/* Zone de contenu principale à droite */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto; /* Permet le défilement si le contenu est long */
+}
+
+/* Séparateur esthétique en bas de la sidebar */
+.sidebar-footer {
+    margin-top: 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #64748b;
+    padding: 10px;
+    border-top: 1px solid #334155;
+}

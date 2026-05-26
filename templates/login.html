@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Gestion Laboratoire</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>🔒 Accès Admin</h2>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-error">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="/login" method="POST">
+            <label for="nom">Nom d'utilisateur :</label>
+            <input type="text" id="nom" name="nom" required placeholder="Ex: admin">
+
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" required placeholder="••••••••">
+
+            <button type="submit">Se connecter</button>
+        </form>
+    </div>
+
+</body>
+</html>

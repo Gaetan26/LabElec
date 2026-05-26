@@ -1,0 +1,230 @@
+/* Titres et éléments d'entête */
+.user-title {
+    color: #1e293b;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.user-subtitle {
+    color: #64748b;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.user-divider {
+    border: 0;
+    border-top: 1px solid #cbd5e1;
+    margin-bottom: 30px;
+}
+
+/* Bloc d'enregistrement (Carte supérieure) */
+.user-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 35px;
+    border-top: 4px solid #a855f7;
+}
+
+.user-card h2 {
+    margin-top: 0;
+    color: #1e293b;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+/* Flexbox pour le formulaire */
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.mb-25 {
+    margin-bottom: 25px;
+}
+
+.form-group-half {
+    flex: 1;
+    min-width: 250px;
+}
+
+.form-group-role {
+    flex: 1;
+    min-width: 220px;
+}
+
+/* Labels et champs de saisie */
+.user-card label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #475569;
+    font-size: 0.95rem;
+}
+
+.user-card input[type="text"],
+.user-card input[type="email"],
+.user-card select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background-color: white;
+    color: #334155;
+    font-size: 0.95rem;
+}
+
+.user-card small {
+    color: #64748b;
+    display: block;
+    margin-top: 5px;
+    font-size: 0.85rem;
+}
+
+/* Boutons */
+.btn-save-user {
+    background-color: #a855f7;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+.btn-save-user:hover {
+    background-color: #9333ea;
+}
+
+.btn-edit {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.btn-delete {
+    background-color: #fee2e2;
+    color: #ef4444;
+    border: 1px solid #fca5a5;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+/* Section Tableau */
+.table-title {
+    color: #1e293b;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.user-table thead tr {
+    background-color: #1e293b;
+    color: white;
+    text-align: left;
+}
+
+.user-table th, .user-table td {
+    padding: 12px 15px;
+}
+
+.user-table th {
+    font-size: 0.9rem;
+}
+
+.user-table tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.td-id {
+    color: #94a3b8;
+    font-weight: 500;
+    width: 60px;
+}
+
+.td-name {
+    color: #0f172a;
+}
+
+.td-email {
+    color: #475569;
+}
+
+/* Badges (Rôles) */
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.badge-teacher {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+.badge-student {
+    background-color: #f3e8ff;
+    color: #6b21a8;
+}
+
+/* Étiquette Code RFID */
+.rfid-code {
+    background: #f1f5f9;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    color: #334155;
+}
+
+.rfid-empty {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.td-actions {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    align-items: center;
+}
+
+.table-empty {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    font-style: italic;
+    background-color: #f8fafc;
+}

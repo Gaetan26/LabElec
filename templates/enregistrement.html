@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/enregistrement.css') }}">
+
+<h1 class="reg-title">Gestion du Laboratoire - Enregistrements</h1>
+<hr class="reg-divider">
+
+<div class="reg-card">
+    <h2>📦 Enregistrer un nouveau matériel (Appareil)</h2>
+    <br>
+    <form action="/enregistrement/materiel" method="POST" enctype="multipart/form-data" class="reg-form">
+        <div>
+            <label for="nom">Nom du matériel :</label>
+            <input type="text" id="nom" name="nom" required placeholder="Ex: Oscilloscope Tektronix">
+        </div>
+        
+        <div>
+            <label for="code_qr">Code QR / Code Unique :</label>
+            <input type="text" id="code_qr" name="code_qr" required placeholder="Ex: MAT_0088">
+        </div>
+        
+        <div>
+            <label for="categorie_id">Catégorie :</label>
+            <select id="categorie_id" name="categorie_id" required>
+                <option value="">-- Choisir une catégorie --</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.id }}">{{ cat.nom }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div>
+            <label for="localisation_id">Localisation (Emplacement) :</label>
+            <select id="localisation_id" name="localisation_id" required>
+                <option value="">-- Choisir un emplacement --</option>
+                {% for loc in localisations %}
+                    <option value="{{ loc.id }}">{{ loc.etagere }} - Niveau {{ loc.niveau }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-full-width">
+            <label for="image_fichier">Photo du matériel (Optionnel) :</label>
+            <input type="file" id="image_fichier" name="image_fichier" accept="image/*">
+            <small>Ouvre l'explorateur. Si vide, l'image par défaut sera conservée.</small>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn-submit-device">💾 Enregistrer le matériel</button>
+        </div>
+    </form>
+</div>
+
+<h2 class="filter-title">📊 Liste du Matériel Enregistré</h2>
+
+{% set filtre_actif = cat_filtre_id|string if (cat_filtre_id is defined and cat_filtre_id is not none) else '' %}
+
+<div class="filter-container">
+    <span class="filter-label">Filtrer par :</span>
+    
+    <a href="/enregistrement" style="text-decoration: none;">
+        <button class="btn-filter {% if filtre_actif == '' or filtre_actif == 'None' %}filter-all-active{% endif %}">
+            Tout le matériel
+        </button>
+    </a>
+
+    {% for cat in categories %}
+    <a href="/enregistrement?categorie_id={{ cat.id }}" style="text-decoration: none;">
+        <button class="btn-filter {% if filtre_actif == cat.id|string %}filter-cat-active{% endif %}">
+            {{ cat.nom }}
+        </button>
+    </a>
+    {% endfor %}
+</div>
+
+<table class="device-table">
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Nom</th>
+            <th>Code QR</th>
+            <th>Catégorie</th>
+            <th>Emplacement</th>
+            <th>État</th>
+            <th style="text-align: center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for mat in materiels %}
+        <tr>
+            <td>
+                <img src="{{ mat.image_url if mat.image_url else '/static/images/default_device.png' }}" alt="Photo {{ mat.nom }}" width="45" height="45" class="device-img">
+            </td>
+            <td><strong>{{ mat.nom }}</strong></td>
+            <td><code class="qr-code">{{ mat.code_qr }}</code></td>
+            <td>{{ mat.categorie.nom if mat.categorie else 'Sans catégorie' }}</td>
+            
+            <td>
+                {% if mat.localisation %}
+                    {{ mat.localisation.etagere }} <span class="text-level">(Niv. {{ mat.localisation.niveau }})</span>
+                {% else %}
+                    <span class="text-undefined">Non spécifié</span>
+                {% endif %}
+            </td>
+            
+            <td>
+                {% if mat.etat and mat.etat.value is defined %}
+                    {% set txt_etat = mat.etat.value|string %}
+                {% elif mat.etat %}
+                    {% set txt_etat = mat.etat|string %}
+                {% else %}
+                    {% set txt_etat = 'disponible' %}
+                {% endif %}
+
+                {% if 'disponible' in txt_etat.lower() %}
+                    <span class="status-available">🟢 Disponible</span>
+                {% elif 'maintenance' in txt_etat.lower() %}
+                    <span class="status-maintenance">🔄 Maintenance</span>
+                {% else %}
+                    <span class="status-unavailable">🔴 Indisponible</span>
+                {% endif %}
+            </td>
+            
+            <td class="td-actions">
+                <a href="/enregistrement/materiel/qr/{{ mat.id }}" style="text-decoration: none; margin-right: 10px;">
+                    <button type="button" class="btn-qr">📥 QR</button>
+                </a>
+
+                <a href="/enregistrement/materiel/modifier/{{ mat.id }}" style="text-decoration: none; margin-right: 5px;">
+                    <button type="button" class="btn-edit">✏️</button>
+                </a>
+                
+                <form action="/enregistrement/materiel/supprimer/{{ mat.id }}" method="POST" style="display:inline;" onsubmit="return confirm('Voulez-vous vraiment supprimer ce matériel ?');">
+                    <button type="submit" class="btn-delete">🗑️</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7" class="table-empty">Aucun matériel ne correspond à cette sélection.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,276 @@
+/* Titres et séparateurs */
+.prets-title {
+    color: #1e293b;
+}
+
+.prets-hr {
+    border: 0;
+    border-top: 1px solid #cbd5e1;
+    margin-bottom: 25px;
+}
+
+/* Zone des Filtres */
+.filter-box {
+    background-color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.filter-label {
+    font-weight: 600;
+    color: #475569;
+}
+
+.filter-form {
+    margin: 0;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-select {
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: white;
+    color: #334155;
+}
+
+.filter-reset {
+    font-size: 0.9rem;
+    color: #ef4444;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Section Formulaire d'Emprunt (Card principale) */
+.emprunt-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 35px;
+    border-top: 4px solid #22c55e;
+}
+
+.emprunt-card h2 {
+    margin-top: 0;
+    color: #1e293b;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group-small {
+    margin-bottom: 10px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.form-select {
+    width: 100%;
+    max-width: 400px;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: white;
+}
+
+/* Zone de sélection de Mode */
+.mode-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.btn-mode {
+    padding: 8px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-mode-active {
+    background-color: #1e293b;
+    color: white;
+}
+
+.btn-mode-inactive {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+/* Zone d'affichage dynamique (Liste & Scan) */
+#zone-liste {
+    margin-bottom: 25px;
+}
+
+#zone-scan {
+    margin-bottom: 25px;
+    display: none;
+    max-width: 400px;
+}
+
+.scan-box {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.scan-text {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+#reader {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+    background: black;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.btn-camera {
+    margin-top: 10px;
+    background: #cbd5e1;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+#scan-feedback {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #22c55e;
+}
+
+.btn-submit {
+    background-color: #22c55e;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #16a34a;
+}
+
+/* Registre / Tableau */
+.registre-title {
+    color: #1e293b;
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.table-pret {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.table-pret thead tr {
+    background-color: #1e293b;
+    color: white;
+    text-align: left;
+}
+
+.table-pret th, .table-pret td {
+    padding: 12px;
+}
+
+.table-pret tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.code-badge {
+    background: #f1f5f9;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+}
+
+.role-text {
+    font-size: 0.85em;
+    color: #64748b;
+}
+
+/* Statuts du Prêt */
+.badge-status {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.badge-encours {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.badge-rendu {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+/* Actions du tableau */
+.action-cell {
+    text-align: center;
+}
+
+.btn-return {
+    background-color: #fee2e2;
+    color: #ef4444;
+    border: 1px solid #fca5a5;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.85rem;
+    transition: 0.2s;
+}
+
+.btn-return:hover {
+    background-color: #fca5a5;
+}
+
+.status-finished {
+    color: #94a3b8;
+    font-size: 0.9em;
+}
+
+.table-empty {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}

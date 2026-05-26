@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/configuration.css') }}">
+
+<h1 class="config-title">⚙️ Configuration des Paramètres du Laboratoire</h1>
+<p class="config-subtitle">Gerez la structure de classement et l'organisation physique du matériel.</p>
+<hr class="config-divider">
+
+<div class="config-container">
+    
+    <div class="config-card card-category">
+        <h2>📁 Gestion des Catégories</h2>
+        
+        <form action="/configuration/categorie" method="POST" style="margin-bottom: 30px;">
+            <div class="form-group">
+                <label for="nom">Nom de la catégorie :</label>
+                <input type="text" id="nom" name="nom" required placeholder="Ex: Fer à souder, Alim stabilisée">
+            </div>
+            <button type="submit" class="btn-submit btn-category">
+                ➕ Ajouter la catégorie
+            </button>
+        </form>
+        
+        <h3>Liste des Catégories</h3>
+        <table class="config-table">
+            <thead>
+                <tr>
+                    <th style="width: 50px;">ID</th>
+                    <th>Nom</th>
+                    <th style="text-align: center; width: 150px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat in categories %}
+                <tr>
+                    <td class="td-id">#{{ cat.id }}</td>
+                    <td><strong style="color: #0f172a;">{{ cat.nom }}</strong></td>
+                    <td class="actions-cell">
+                        <a href="/configuration/categorie/modifier/{{ cat.id }}" style="text-decoration: none;">
+                            <button type="button" class="btn-action btn-edit">✏️</button>
+                        </a>
+                        <form action="/configuration/categorie/supprimer/{{ cat.id }}" method="POST" style="display:inline; margin: 0;" onsubmit="return confirm('Supprimer cette catégorie ?');">
+                            <button type="submit" class="btn-action btn-delete">🗑</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" class="table-empty">Aucune catégorie enregistrée.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="config-card card-location">
+        <h2>📍 Gestion des Localisations</h2>
+        
+        <form action="/configuration/localisation" method="POST" style="margin-bottom: 30px;">
+            <div class="form-group">
+                <label for="etagere">Nom / Identifiant de l'étagère :</label>
+                <input type="text" id="etagere" name="etagere" required placeholder="Ex: Armoire C, Étagère Nord">
+            </div>
+            
+            <div class="form-group">
+                <label for="niveau">Niveau / Tiroir :</label>
+                <input type="text" id="niveau" name="niveau" required placeholder="Ex: 1, 2, Tiroir du haut">
+            </div>
+            
+            <button type="submit" class="btn-submit btn-location">
+                ➕ Ajouter la localisation
+            </button>
+        </form>
+        
+        <h3>Liste des Emplacements</h3>
+        <table class="config-table">
+            <thead>
+                <tr>
+                    <th style="width: 50px;">ID</th>
+                    <th>Étagère</th>
+                    <th>Position</th>
+                    <th style="text-align: center; width: 120px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for loc in localisations %}
+                <tr>
+                    <td class="td-id">#{{ loc.id }}</td>
+                    <td class="td-strong">{{ loc.etagere }}</td>
+                    <td><span class="badge-position">Niveau {{ loc.niveau }}</span></td>
+                    <td class="actions-cell">
+                        <a href="/configuration/localisation/modifier/{{ loc.id }}" style="text-decoration: none;">
+                            <button type="button" class="btn-action btn-edit">✏️</button>
+                        </a>
+                        <form action="/configuration/localisation/supprimer/{{ loc.id }}" method="POST" style="display:inline; margin: 0;" onsubmit="return confirm('Supprimer cet emplacement ?');">
+                            <button type="submit" class="btn-action btn-delete">🗑</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="table-empty">Aucune localisation enregistrée.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

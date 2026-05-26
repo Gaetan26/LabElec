@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier Matériel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modifier_materiel.css') }}">
+</head>
+<body>
+
+    <div class="card">
+        <h1>✏️ Modifier le matériel : {{ materiel.nom }}</h1>
+        
+        <form action="/enregistrement/materiel/modifier/{{ materiel.id }}" method="POST" enctype="multipart/form-data">
+            
+            <div class="form-group">
+                <label for="nom">Nom du matériel :</label>
+                <input type="text" id="nom" name="nom" value="{{ materiel.nom }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="code_qr">Code QR / Unique :</label>
+                <input type="text" id="code_qr" name="code_qr" value="{{ materiel.code_qr }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="categorie_id">Catégorie :</label>
+                <select id="categorie_id" name="categorie_id" required>
+                    {% for cat in categories %}
+                        <option value="{{ cat.id }}" {{ 'selected' if cat.id == materiel.categorie_id }}>
+                            {{ cat.nom }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="localisation_id">Localisation :</label>
+                <select id="localisation_id" name="localisation_id" required>
+                    {% for loc in localisations %}
+                        <option value="{{ loc.id }}" {{ 'selected' if loc.id == materiel.localisation_id }}>
+                            {{ loc.etagere }} - Niveau {{ loc.niveau }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="image_fichier">Remplacer la photo du matériel :</label>
+                <input type="file" id="image_fichier" name="image_fichier" accept="image/*">
+                <small>Laissez ce champ vide pour conserver l'image actuelle.</small>
+                
+                {% if materiel.image_url %}
+                <div class="preview-box">
+                    <img src="{{ materiel.image_url }}" alt="Miniature actuelle" width="45" height="45">
+                    <div>
+                        <span class="preview-title">Photo actuelle</span>
+                        <span class="preview-subtitle">Enregistrée sur le serveur</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="actions">
+                <a href="/enregistrement" class="btn-cancel">Annuler et revenir</a>
+                <button type="submit">💾 Sauvegarder</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

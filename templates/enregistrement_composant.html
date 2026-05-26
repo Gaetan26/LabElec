@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/enregistrement_composant.css') }}">
+
+<h1 class="comp-title">🔌 Gestion du Laboratoire - Composants Électroniques</h1>
+<p class="comp-subtitle">Suivi des stocks en temps réel et inventaire des pièces en vrac.</p>
+<hr class="comp-divider">
+
+<div class="comp-card">
+    <h2>➕ Enregistrer un nouveau composant (En vrac)</h2>
+    
+    <form action="/enregistrement/composant" method="POST" class="comp-form">
+        <div class="form-group-name">
+            <label for="nom">Nom / Valeur du composant :</label>
+            <input type="text" id="nom" name="nom" required placeholder="Ex: Résistance 220Ω, LED Rouge 5mm">
+        </div>
+        
+        <div class="form-group-qty">
+            <label for="quantite_stock">Quantité initiale :</label>
+            <input type="number" id="quantite_stock" name="quantite_stock" min="0" value="0" required>
+        </div>
+        
+        <div style="flex-shrink: 0;">
+            <button type="submit" class="btn-save">💾 Enregistrer</button>
+        </div>
+    </form>
+</div>
+
+<h2 class="table-title">📊 État du Stock des Composants</h2>
+
+<table class="comp-table">
+    <thead>
+        <tr>
+            <th style="width: 60px;">ID</th>
+            <th>Nom du composant</th>
+            <th style="width: 160px;">Quantité en Stock</th>
+            <th style="width: 160px;">Statut</th>
+            <th style="width: 220px; text-align: center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for comp in composants %}
+        <tr>
+            <td class="td-id">#{{ comp.id }}</td>
+            <td><strong class="td-name">{{ comp.nom }}</strong></td>
+            <td class="td-qty">{{ comp.quantite_stock }} unités</td>
+            <td>
+                {% if comp.quantite_stock == 0 %}
+                    <span class="badge badge-empty">❌ Épuisé</span>
+                {% elif comp.quantite_stock <= 5 %}
+                    <span class="badge badge-low">⚠️ Stock Faible</span>
+                {% else %}
+                    <span class="badge badge-ok">✅ En Stock</span>
+                {% endif %}
+            </td>
+            <td class="td-actions">
+                <a href="/enregistrement/composant/modifier/{{ comp.id }}" style="text-decoration: none;">
+                    <button type="button" class="btn-edit">✏️ Modifier</button>
+                </a>
+                
+                <form action="/enregistrement/composant/supprimer/{{ comp.id }}" method="POST" style="display:inline; margin: 0;" onsubmit="return confirm('Supprimer ce composant du catalogue ?');">
+                    <button type="submit" class="btn-delete">🗑️ Supprimer</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5" class="table-empty">Aucun composant enregistré pour le moment.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
